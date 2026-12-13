@@ -15,6 +15,7 @@ import data.GestorEntidades;
 import model.GuiaTuristico;
 import model.ColaboradorExterno;
 import model.Vehiculo;
+import ui.MenuPrincipal;
 
 /**
  * Clase principal de la app Llanquihue Tour.
@@ -167,5 +168,10 @@ public class AppLlanquihueTour {
 
         System.out.println("\n--- RESUMEN DE ENTIDADES ---");
         System.out.println(gestor.resumenEntidades());
+
+        System.out.println(gestor.resumenEntidades());
+
+        MenuPrincipal menu = new MenuPrincipal(gestor);
+        menu.mostrarMenu();
     }
 }

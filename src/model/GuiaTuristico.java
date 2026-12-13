@@ -7,7 +7,13 @@ public class GuiaTuristico extends Persona {
     private String especialidad;
     private String idioma;
 
-    public GuiaTuristico(String nombre, String apellido, Direccion direccion, Rut rut, String codigoGuia, String especialidad, String idioma) {
+    public GuiaTuristico(String nombre,
+                         String apellido,
+                         Direccion direccion,
+                         Rut rut,
+                         String codigoGuia,
+                         String especialidad,
+                         String idioma) {
         super(nombre, apellido, direccion, rut);
 
         this.codigoGuia = codigoGuia;
@@ -41,6 +47,11 @@ public class GuiaTuristico extends Persona {
 
     @Override
     public String mostrarResumen() {
-        return "- Guia Turistico - \n" + super.toString() + "\n Codigo Guia: " + codigoGuia + "\n Especialidad: " + especialidad + "\n Idioma: " + idioma;
+        return "- Guia Turistico - \n"
+                + super.toString()
+                + "\n Codigo Guia: " + codigoGuia
+                + "\n Especialidad: " + especialidad
+                + "\n Idioma: "
+                + idioma;
     }
 }

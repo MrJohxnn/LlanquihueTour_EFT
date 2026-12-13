@@ -11,6 +11,10 @@ import model.Direccion;
 import model.Persona;
 import service.GestionPersonas;
 import utiles.Rut;
+import data.GestorEntidades;
+import model.GuiaTuristico;
+import model.ColaboradorExterno;
+import model.Vehiculo;
 
 /**
  * Clase principal de la app Llanquihue Tour.
@@ -129,8 +133,39 @@ public class AppLlanquihueTour {
         if (encontrada != null) {
             System.out.println("Persona encontrada:");
             System.out.println(encontrada);
-        } else {
+        }
+
+        else {
             System.out.println("No se encontró una persona con ese RUT.");
-}
+        }
+
+        // Pruebas de entidades EP3
+        GestorEntidades gestor = new GestorEntidades();
+        // Guía turístico
+        Direccion direccionG1 = new Direccion("Los Arrayanes", 150, "Puerto Varas", "Puerto Varas");
+        Rut rutG1 = new Rut(11111111, '1');
+        GuiaTuristico guia1 = new GuiaTuristico("Carlos", "Vargas", direccionG1, rutG1, "G001", "Senderismo", "Ingles");
+
+        // Colaborador Externo
+        Direccion direccionCE1 = new Direccion("Los Lagos", 250, "Frutillar", "Frutillar");
+        Rut rutCE1 = new Rut(22222222, '2');
+        ColaboradorExterno colaborador1 = new ColaboradorExterno("Maria", "Soto", direccionCE1, rutCE1, "CE001", "Fotografia", "Turismo Austral");
+
+        // Vehículos
+        Vehiculo vehiculo1 = new Vehiculo("ABCD12", "Mercedes-Benz", "Sprinter", "Minibus", 15);
+        Vehiculo vehiculo2 = new Vehiculo("EFGH34", "Hyundai", "H1", "Van", 9);
+
+        // Agregar entidades al gestor
+        gestor.agregarEntidad(guia1);
+        gestor.agregarEntidad(colaborador1);
+        gestor.agregarEntidad(vehiculo1);
+        gestor.agregarEntidad(vehiculo2);
+
+        // Mostrar los resultados
+        System.out.println("\n--- ENTIDADES REGISTRADAS ---");
+        System.out.println(gestor.listarEntidades());
+
+        System.out.println("\n--- RESUMEN DE ENTIDADES ---");
+        System.out.println(gestor.resumenEntidades());
     }
 }

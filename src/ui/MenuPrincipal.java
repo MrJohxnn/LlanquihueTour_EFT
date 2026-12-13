@@ -6,6 +6,8 @@ import model.GuiaTuristico;
 import model.Direccion;
 import utiles.Rut;
 import model.ColaboradorExterno;
+import javax.swing.JTextArea;
+import javax.swing.JScrollPane;
 
 import javax.swing.*;
 
@@ -46,8 +48,8 @@ public class MenuPrincipal {
                 case "Registrar guia turistico": registrarGuiaTuristico(); break;
                 case "Registrar colaborador externo": registrarColaboradorExterno(); break;
                 case "Registrar vehiculo": registrarVehiculo(); break;
-                case "Listar entidades": JOptionPane.showMessageDialog(null, gestor.listarEntidades()); break;
-                case "Resumen de entidades": JOptionPane.showMessageDialog(null, gestor.resumenEntidades()); break;
+                case "Listar entidades": mostrarInformacion("Listado de entidades", gestor.listarEntidades()); break;
+                case "Resumen de entidades": mostrarInformacion("Resumen de entidades", gestor.resumenEntidades()); break;
                 case "Salir": break;
             }
         }
@@ -80,34 +82,11 @@ public class MenuPrincipal {
             return;
         }
 
-        int capacidad;
+        Integer capacidad = solicitarNumero(
+                "Ingrese la capacidad de pasajeros:");
 
-        while (true) {
-
-            String capacidadTexto = solicitarTexto("Ingrese la capacidad de pasajeros:");
-
-            if (capacidadTexto == null) {
-                return;
-            }
-
-            try {
-
-                capacidad = Integer.parseInt(capacidadTexto);
-
-                if (capacidad > 0) {
-                    break;
-                }
-
-                JOptionPane.showMessageDialog(null,
-                        "La capacidad debe ser mayor a cero.",
-                        "Error", JOptionPane.ERROR_MESSAGE);
-
-            } catch (NumberFormatException e) {
-
-                JOptionPane.showMessageDialog(null,
-                        "La capacidad debe ser un numero entero.",
-                        "Error", JOptionPane.ERROR_MESSAGE);
-            }
+        if (capacidad == null) {
+            return;
         }
 
         Vehiculo vehiculo = new Vehiculo(
@@ -335,5 +314,22 @@ public class MenuPrincipal {
         JOptionPane.showMessageDialog(
                 null,
                 "Colaborador externo registrado correctamente.");
+    }
+
+    private void mostrarInformacion(String titulo, String contenido) {
+        JTextArea areaTexto = new JTextArea(contenido, 20, 45);
+
+        areaTexto.setEditable(false);
+        areaTexto.setLineWrap(true);
+        areaTexto.setWrapStyleWord(true);
+        areaTexto.setCaretPosition(0);
+
+        JScrollPane scroll = new JScrollPane(areaTexto);
+
+        JOptionPane.showMessageDialog(
+                null,
+                scroll,
+                titulo,
+                JOptionPane.INFORMATION_MESSAGE);
     }
 }

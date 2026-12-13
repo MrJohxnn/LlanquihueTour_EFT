@@ -39,28 +39,51 @@ public class GestorEntidades {
     }
 
     public String resumenEntidades() {
+
         int totalGuias = 0;
         int totalColaboradores = 0;
         int totalVehiculos = 0;
         int totalCapacidad = 0;
 
+        String especialidades = "";
+        String servicios = "";
+
         for (Registrable entidad : entidades) {
+
             if (entidad instanceof GuiaTuristico) {
+
                 totalGuias++;
-            }
+                GuiaTuristico guia = (GuiaTuristico) entidad;
+                especialidades += "\n - " + guia.getEspecialidad();
 
-            else if (entidad instanceof ColaboradorExterno) {
+            } else if (entidad instanceof ColaboradorExterno) {
+
                 totalColaboradores++;
-            }
+                ColaboradorExterno colaborador = (ColaboradorExterno) entidad;
+                servicios += "\n - " + colaborador.getServicio();
 
-            else if (entidad instanceof Vehiculo) {
+            } else if (entidad instanceof Vehiculo) {
+
                 totalVehiculos++;
-
                 Vehiculo vehiculo = (Vehiculo) entidad;
                 totalCapacidad += vehiculo.getCapacidad();
             }
         }
 
-        return "Total de entidades: " + cantidadEntidades() + "\n Guias turisticos: " + totalGuias + "\n Colaboradores externos: " + totalColaboradores + "\n Vehiculos: " + totalVehiculos + "\n Capacidad total: " + totalCapacidad + " pasajeros";
+        if (especialidades.isEmpty()) {
+            especialidades = "\n Sin especialidades registradas.";
+        }
+
+        if (servicios.isEmpty()) {
+            servicios = "\n Sin servicios registrados.";
+        }
+
+        return "Total de entidades: " + cantidadEntidades()
+                + "\n\n Guias turisticos: " + totalGuias
+                + "\n Especialidades:" + especialidades
+                + "\n\n Colaboradores externos: " + totalColaboradores
+                + "\n Servicios:" + servicios
+                + "\n\n Vehiculos: " + totalVehiculos
+                + "\n Capacidad total: " + totalCapacidad + " pasajeros";
     }
 }

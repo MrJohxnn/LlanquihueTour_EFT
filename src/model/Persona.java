@@ -14,7 +14,7 @@ import utiles.Rut;
  * Hereda información desde clase Direccion y clase Rut.
  * @author Hxru
  */
-public class Persona {
+public abstract class Persona implements Registrable {
     private String nombre;
     private String apellido;
     private Direccion direccion;

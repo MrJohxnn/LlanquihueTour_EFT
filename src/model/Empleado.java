@@ -92,4 +92,13 @@ public class Empleado extends Persona {
     public String toString() {
         return "- Empleado - \n" + super.toString() + "\n Codigo Empleado: " + codigoEmpleado + "\n Cargo: " + cargo + "\n Sueldo: $" + sueldo;
     }
+
+    /**
+     * Entrega un resumen de los datos de empleado.
+     * @return Resumen del empleado.
+     */
+    @Override
+    public String mostrarResumen(){
+        return toString();
+    }
 }

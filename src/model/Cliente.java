@@ -83,4 +83,13 @@ public class Cliente extends Persona {
         
         return "- Cliente -\n" + super.toString() + "\n Codigo de cliente: " + codigoCliente + "\n Cliente frecuente?: " + frecuente;
     }
+
+    /**
+     * Entrega un resumen de los datos del cliente.
+     * @return Resumen del empleado.
+     */
+    @Override
+    public String mostrarResumen(){
+        return toString();
+    }
 }

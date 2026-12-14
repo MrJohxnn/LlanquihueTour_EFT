@@ -6,18 +6,47 @@ import model.GuiaTuristico;
 import model.ColaboradorExterno;
 import model.Vehiculo;
 
+/**
+ * Clase encargada de gestionar las entidades de Llanquihue Tour.
+ *
+ * Utiliza una colección polimórfica de tipo Registrable,
+ * permitiendo almacenar diferentes tipos de entidades.
+ *
+ * Implementa el uso de instanceof para identificar y procesar
+ * las características específicas de cada entidad.
+ *
+ * @author Hxru
+ */
 public class GestorEntidades {
 
     private ArrayList<Registrable> entidades;
 
+    /**
+     * Constructor de la clase GestorEntidades.
+     *
+     * Inicializa una colección vacía de entidades registrables.
+     */
     public GestorEntidades() {
         entidades = new ArrayList<>();
     }
 
+    /**
+     * Agrega una nueva entidad a la colección.
+     *
+     * @param entidad Entidad que se desea registrar.
+     */
     public void agregarEntidad(Registrable entidad) {
         entidades.add(entidad);
     }
 
+    /**
+     * Obtiene un listado de todas las entidades registradas.
+     *
+     * Utiliza el método mostrarResumen de la interfaz Registrable
+     * para obtener la información de cada entidad.
+     *
+     * @return Listado de entidades o mensaje de ausencia de registros.
+     */
     public String listarEntidades() {
 
         if (entidades.isEmpty()) {
@@ -34,10 +63,27 @@ public class GestorEntidades {
         return listado;
     }
 
+    /**
+     * Obtiene la cantidad total de entidades registradas.
+     *
+     * @return Cantidad de elementos almacenados en la colección.
+     */
     public int cantidadEntidades() {
         return entidades.size();
     }
 
+    /**
+     * Genera un resumen de las entidades registradas.
+     *
+     * Utiliza instanceof para identificar los diferentes tipos
+     * de entidades y acceder a sus características específicas.
+     *
+     * Incluye la cantidad de guías turísticos, sus especialidades,
+     * los colaboradores externos, sus servicios, los vehículos
+     * y la capacidad total de pasajeros.
+     *
+     * @return Resumen general de las entidades registradas.
+     */
     public String resumenEntidades() {
 
         int totalGuias = 0;

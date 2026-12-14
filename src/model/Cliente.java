@@ -85,11 +85,11 @@ public class Cliente extends Persona {
     }
 
     /**
-     * Entrega un resumen de los datos del cliente.
-     * @return Resumen del empleado.
+     * Obtiene un resumen de los datos del cliente.
+     * @return Información del cliente registrado.
      */
     @Override
-    public String mostrarResumen(){
+    public String mostrarResumen() {
         return toString();
     }
 }

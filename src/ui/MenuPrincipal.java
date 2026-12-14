@@ -11,13 +11,35 @@ import javax.swing.JScrollPane;
 
 import javax.swing.*;
 
+/**
+ * Clase encargada de gestionar la interfaz gráfica de Llanquihue Tour.
+ *
+ * Utiliza componentes de Java Swing para permitir el registro,
+ * listado y consulta del resumen de las entidades.
+ *
+ * Incorpora métodos reutilizables para solicitar y validar
+ * los datos ingresados por el usuario.
+ *
+ * @author Hxru
+ */
 public class MenuPrincipal {
     private GestorEntidades gestor;
 
+    /**
+     * Constructor de la clase MenuPrincipal.
+     *
+     * @param gestor Gestor encargado de administrar las entidades.
+     */
     public MenuPrincipal(GestorEntidades gestor) {
         this.gestor = gestor;
     }
 
+    /**
+     * Muestra el menú principal de la aplicación.
+     *
+     * Permite seleccionar las diferentes opciones de registro,
+     * listado, resumen y salida de la aplicación.
+     */
     public void mostrarMenu() {
         String[] opciones = {
                 "Registrar guia turistico",
@@ -56,6 +78,12 @@ public class MenuPrincipal {
         while (!opcion.equals("Salir"));
     }
 
+    /**
+     * Solicita y valida los datos necesarios para registrar un vehículo.
+     *
+     * Si los datos son válidos, crea una instancia de Vehiculo
+     * y la incorpora al gestor de entidades.
+     */
     private void registrarVehiculo() {
 
         String patente = solicitarTexto("Ingrese la patente:");
@@ -99,6 +127,14 @@ public class MenuPrincipal {
                 "Vehiculo registrado correctamente.");
     }
 
+    /**
+     * Solicita un texto mediante una ventana de diálogo.
+     *
+     * Valida que el contenido ingresado no se encuentre vacío.
+     *
+     * @param mensaje Mensaje mostrado al usuario.
+     * @return Texto válido o null si el usuario cancela.
+     */
     private String solicitarTexto(String mensaje) {
         while (true) {
             String texto = JOptionPane.showInputDialog(null, mensaje);
@@ -118,6 +154,15 @@ public class MenuPrincipal {
         }
     }
 
+    /**
+     * Solicita y valida un número entero positivo.
+     *
+     * Controla el ingreso de valores no numéricos,
+     * negativos o iguales a cero.
+     *
+     * @param mensaje Mensaje mostrado al usuario.
+     * @return Número entero positivo o null si el usuario cancela.
+     */
     private Integer solicitarNumero(String mensaje) {
         while (true) {
             String texto = solicitarTexto(mensaje);
@@ -147,6 +192,11 @@ public class MenuPrincipal {
         }
     }
 
+    /**
+     * Solicita los datos necesarios para crear una dirección.
+     *
+     * @return Objeto Direccion o null si el usuario cancela.
+     */
     private Direccion solicitarDireccion() {
         String calle = solicitarTexto("Ingresa la calle:");
 
@@ -175,6 +225,14 @@ public class MenuPrincipal {
         return new Direccion(calle, numero, comuna, ciudad);
     }
 
+    /**
+     * Solicita el número de RUT y su dígito verificador.
+     *
+     * Utiliza los métodos de la clase Rut para comprobar
+     * la validez de los datos ingresados.
+     *
+     * @return Objeto Rut válido o null si el usuario cancela.
+     */
     private Rut solicitarRut() {
 
         while (true) {
@@ -205,6 +263,13 @@ public class MenuPrincipal {
         }
     }
 
+    /**
+     * Solicita y valida los datos personales y específicos
+     * necesarios para registrar un guía turístico.
+     *
+     * Si los datos son válidos, crea una instancia de GuiaTuristico
+     * y la incorpora al gestor de entidades.
+     */
     private void registrarGuiaTuristico() {
         String nombre = solicitarTexto("Ingrese el nombre:");
 
@@ -264,6 +329,13 @@ public class MenuPrincipal {
                 "Guia turistico registrado correctamente.");
     }
 
+    /**
+     * Solicita y valida los datos personales y específicos
+     * necesarios para registrar un colaborador externo.
+     *
+     * Si los datos son válidos, crea una instancia de ColaboradorExterno
+     * y la incorpora al gestor de entidades.
+     */
     private void registrarColaboradorExterno() {
         String nombre = solicitarTexto("Ingrese el nombre:");
 
@@ -316,6 +388,15 @@ public class MenuPrincipal {
                 "Colaborador externo registrado correctamente.");
     }
 
+    /**
+     * Muestra información mediante una ventana de diálogo.
+     *
+     * Utiliza JTextArea y JScrollPane para presentar contenido
+     * de solo lectura con barras de desplazamiento.
+     *
+     * @param titulo Título de la ventana.
+     * @param contenido Información que se desea mostrar.
+     */
     private void mostrarInformacion(String titulo, String contenido) {
         JTextArea areaTexto = new JTextArea(contenido, 20, 45);
 

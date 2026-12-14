@@ -94,11 +94,11 @@ public class Empleado extends Persona {
     }
 
     /**
-     * Entrega un resumen de los datos de empleado.
-     * @return Resumen del empleado.
+     * Obtiene un resumen de los datos del empleado.
+     * @return Información del empleado registrado.
      */
     @Override
-    public String mostrarResumen(){
+    public String mostrarResumen() {
         return toString();
     }
 }

@@ -7,11 +7,14 @@ package model;
 import utiles.Rut;
 
 /**
- * Registro de personas de Llanquihue Tour.
- * 
- * Almacena datos comunes de cliente y empleados,
- * incluyendo referencias a objetos Direccion y Rut.
- * Hereda información desde clase Direccion y clase Rut.
+ * Clase abstracta que representa a las personas de Llanquihue Tour.
+ *
+ * Almacena los datos comunes de clientes, empleados,
+ * guías turísticos y colaboradores externos.
+ *
+ * Utiliza composición mediante objetos Direccion y Rut,
+ * e implementa la interfaz Registrable.
+ *
  * @author Hxru
  */
 public abstract class Persona implements Registrable {

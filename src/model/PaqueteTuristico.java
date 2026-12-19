@@ -37,26 +37,51 @@ public class PaqueteTuristico {
         this.itinerarios = new ArrayList<>();
     }
 
+    /**
+     * Obtiene el código identificador.
+     * @return El código identificador.
+     */
     public String getCodigo() {
         return codigo;
     }
 
+    /**
+     * Actualiza el código identificador.
+     * @param codigo Nuevo valor de el código identificador.
+     */
     public void setCodigo(String codigo) {
         this.codigo = codigo;
     }
 
+    /**
+     * Obtiene el nombre del paquete.
+     * @return El nombre del paquete.
+     */
     public String getNombre() {
         return nombre;
     }
 
+    /**
+     * Actualiza el nombre del paquete.
+     * @param nombre Nuevo valor de el nombre del paquete.
+     */
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
 
+    /**
+     * Obtiene el precio por pasajero en pesos chilenos.
+     * @return El precio por pasajero en pesos chilenos.
+     */
     public int getPrecio() {
         return precio;
     }
 
+    /**
+     * Actualiza el precio por pasajero en pesos chilenos.
+     * @param precio Nuevo valor de el precio por pasajero en pesos chilenos.
+     * @throws IllegalArgumentException Si el valor no es válido.
+     */
     public void setPrecio(int precio) {
 
         if (precio <= 0) {
@@ -67,10 +92,19 @@ public class PaqueteTuristico {
         this.precio = precio;
     }
 
+    /**
+     * Obtiene la capacidad total de pasajeros.
+     * @return La capacidad total de pasajeros.
+     */
     public int getCuposTotales() {
         return cuposTotales;
     }
 
+    /**
+     * Actualiza la capacidad total de pasajeros.
+     * @param cuposTotales Nuevo valor de la capacidad total de pasajeros.
+     * @throws IllegalArgumentException Si el valor no es válido.
+     */
     public void setCuposTotales(int cuposTotales) {
 
         if (cuposTotales <= 0
@@ -83,10 +117,18 @@ public class PaqueteTuristico {
         this.cuposTotales = cuposTotales;
     }
 
+    /**
+     * Obtiene la cantidad de cupos reservados.
+     * @return La cantidad de cupos reservados.
+     */
     public int getCuposReservados() {
         return cuposReservados;
     }
 
+    /**
+     * Obtiene una copia de la colección de actividades.
+     * @return Una copia de la colección de actividades.
+     */
     public ArrayList<Itinerario> getItinerarios() {
         return new ArrayList<>(itinerarios);
     }

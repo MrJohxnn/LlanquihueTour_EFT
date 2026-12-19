@@ -15,6 +15,10 @@ import javax.swing.SwingUtilities;
  */
 public class AppLlanquihueTour {
 
+    /** Construye la clase de entrada de la aplicación. */
+    public AppLlanquihueTour() {
+    }
+
     /**
      * Punto de entrada de la aplicación.
      *

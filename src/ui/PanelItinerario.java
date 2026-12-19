@@ -22,13 +22,18 @@ public class PanelItinerario extends JPanel {
 
     private static final int CABECERA = 100;
     private static final int ALTO_FILA = 64;
+    /** Ancho de la sección de nombres de actividades. */
     private final int izquierda;
     private static final int MARGEN = 24;
     private static final DateTimeFormatter FORMATO =
             DateTimeFormatter.ofPattern("HH:mm");
+    /** Código y nombre del paquete visualizado. */
     private final String nombre;
+    /** Copia de las actividades ordenadas por hora de inicio. */
     private final ArrayList<Itinerario> actividades;
+    /** Inicio de la escala horaria, en minutos desde medianoche. */
     private final int inicio;
+    /** Término de la escala horaria, en minutos desde medianoche. */
     private final int termino;
 
     /**

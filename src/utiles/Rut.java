@@ -85,6 +85,10 @@ public class Rut {
         }
     }
     
+    /**
+     * Valida el rango del número y su dígito verificador mediante módulo 11.
+     * @return true si el RUT es válido.
+     */
     public boolean esValido(){
         if(numero < 1000000 || numero > 99999999){
             return false;

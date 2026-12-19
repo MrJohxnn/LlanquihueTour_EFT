@@ -35,20 +35,31 @@ import java.util.regex.Pattern;
  */
 public class VentanaPrincipal extends JFrame {
 
+    /** Gestor de entidades registrables. */
     private GestorEntidades gestor;
+    /** Gestor de paquetes turísticos y reservas. */
     private GestionTuristica gestionTuristica;
 
+    /** Navegación por las seis categorías. */
     private JTabbedPane pestanas;
 
+    /** Modelo de tabla para clientes. */
     private DefaultTableModel modeloClientes;
+    /** Modelo de tabla para guías turísticos. */
     private DefaultTableModel modeloGuias;
+    /** Modelo de tabla para colaboradores externos. */
     private DefaultTableModel modeloColaboradores;
+    /** Modelo de tabla para vehículos. */
     private DefaultTableModel modeloVehiculos;
+    /** Modelo de tabla para paquetes turísticos. */
     private DefaultTableModel modeloPaquetes;
+    /** Modelo de tabla para reservas. */
     private DefaultTableModel modeloReservas;
 
+    /** Texto de estado del sistema. */
     private JLabel contador;
 
+    /** Etiquetas numéricas de los indicadores superiores. */
     private final JLabel[] indicadores = new JLabel[6];
 
     /**

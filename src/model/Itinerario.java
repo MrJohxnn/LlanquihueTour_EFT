@@ -42,18 +42,35 @@ public class Itinerario {
         this.responsable = responsable;
     }
 
+    /**
+     * Obtiene la descripción de la actividad.
+     * @return La descripción de la actividad.
+     */
     public String getActividad() {
         return actividad;
     }
 
+    /**
+     * Actualiza la descripción de la actividad.
+     * @param actividad Nuevo valor de la descripción de la actividad.
+     */
     public void setActividad(String actividad) {
         this.actividad = actividad;
     }
 
+    /**
+     * Obtiene la hora de inicio.
+     * @return La hora de inicio.
+     */
     public LocalTime getHoraInicio() {
         return horaInicio;
     }
 
+    /**
+     * Actualiza la hora de inicio.
+     * @param horaInicio Nuevo valor de la hora de inicio.
+     * @throws IllegalArgumentException Si el valor no es válido.
+     */
     public void setHoraInicio(LocalTime horaInicio) {
 
         if (horaInicio == null
@@ -65,10 +82,19 @@ public class Itinerario {
         this.horaInicio = horaInicio;
     }
 
+    /**
+     * Obtiene la hora de término.
+     * @return La hora de término.
+     */
     public LocalTime getHoraTermino() {
         return horaTermino;
     }
 
+    /**
+     * Actualiza la hora de término.
+     * @param horaTermino Nuevo valor de la hora de término.
+     * @throws IllegalArgumentException Si el valor no es válido.
+     */
     public void setHoraTermino(LocalTime horaTermino) {
 
         if (horaTermino == null
@@ -80,10 +106,18 @@ public class Itinerario {
         this.horaTermino = horaTermino;
     }
 
+    /**
+     * Obtiene el guía responsable.
+     * @return El guía responsable.
+     */
     public GuiaTuristico getResponsable() {
         return responsable;
     }
 
+    /**
+     * Actualiza el guía responsable.
+     * @param responsable Nuevo valor de el guía responsable.
+     */
     public void setResponsable(GuiaTuristico responsable) {
         this.responsable = responsable;
     }

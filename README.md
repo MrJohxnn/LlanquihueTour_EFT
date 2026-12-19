@@ -1,284 +1,206 @@
 ![Duoc UC](https://www.duoc.cl/wp-content/uploads/2022/09/logo-0.png)
 
-# 🧠 Evaluación Parcial 3 – Desarrollo Orientado a Objetos I
+# Evaluación Final Transversal – Desarrollo Orientado a Objetos I
 
-## 👤 Autor del proyecto
+<img src="src/recursos/logo_llanquihue.png" alt="Logo Llanquihue Tour" width="180">
+
+## Autor del proyecto
+
 - **Nombre completo:** Johann Bernardo Gómez Norambuena
 - **Sección:** 24684441
 - **Carrera:** Desarrollo de Aplicaciones
 - **Sede:** Online
+- **Fecha:** 19 de diciembre de 2026
+- **Versión:** 4.0 – EFT
 
----
+## Descripción general
 
-## 📘 Descripción general del sistema
+**Llanquihue Tour** es un prototipo de gestión turística desarrollado en Java y Java Swing. Su objetivo es organizar los registros de clientes, guías turísticos, colaboradores externos (proveedores de servicios), vehículos, paquetes turísticos, itinerarios y reservas de una agencia de turismo.
 
-**Llanquihue Tour** es una aplicación desarrollada en Java para representar y administrar información de diferentes entidades de una empresa de turismo mediante programación orientada a objetos.
+El sistema reutiliza y amplía el trabajo de las evaluaciones anteriores, integrando los principios de programación orientada a objetos (POO), colecciones, búsqueda, validación de datos y una interfaz gráfica con identidad visual institucional.
 
-El proyecto aplica los conceptos de **encapsulamiento, herencia, composición, interfaces y polimorfismo**, utilizando clases relacionadas para organizar y gestionar la información.
+## Funcionalidades
 
-La clase abstracta `Persona` contiene los atributos comunes de clientes, empleados, guías turísticos y colaboradores externos. A su vez, utiliza objetos `Direccion` y `Rut` mediante composición.
+| Módulo | Funcionalidad |
+| --- | --- |
+| Clientes | Registrar clientes con RUT, código, dirección y condición de cliente frecuente. |
+| Guías turísticos | Registrar guías, especialidad e idioma. |
+| Colaboradores externos | Registrar proveedores de servicios y sus respectivas empresas. |
+| Vehículos | Registrar patente, marca, modelo, tipo y capacidad de pasajeros. |
+| Paquetes turísticos | Registrar código, nombre, precio por pasajero y capacidad; consultar cupos reservados y disponibles. |
+| Itinerarios | Agregar actividades, indicar horas de inicio y término, asignar guías y visualizar la programación mediante una línea de tiempo gráfica. |
+| Reservas | Seleccionar cliente y paquete, indicar pasajeros, calcular el precio total, descontar cupos y cancelar reservas conservando su historial durante la sesión. |
 
-En esta tercera evaluación, el sistema incorpora la interfaz `Registrable`, que establece un comportamiento común para las entidades mediante el método `mostrarResumen()`.
+La interfaz utiliza pestañas, tablas no editables, buscadores, indicadores de registros, formularios modales y mensajes de validación. Los precios se presentan en pesos chilenos.
 
-Las clases `GuiaTuristico` y `ColaboradorExterno` implementan indirectamente esta interfaz mediante la herencia de `Persona`, mientras que la clase `Vehiculo` la implementa directamente.
+### Validaciones
 
-Mediante una colección polimórfica `ArrayList<Registrable>`, el sistema permite almacenar diferentes tipos de entidades y utilizar `instanceof` para identificar y procesar sus características específicas.
+- RUT mediante el algoritmo de módulo 11; rechazo de RUT inválidos o duplicados.
+- Códigos de personas únicos dentro de cada categoría y códigos de paquetes y reservas únicos.
+- Patentes no repetidas y capacidades mayores que cero.
+- Precios y cupos de los paquetes mayores que cero.
+- Campos obligatorios en los formularios.
+- Horas en formato HH:mm con máscara de ingreso y validación de horas reales.
+- Hora de término posterior a la hora de inicio; rechazo de actividades con horarios superpuestos en el mismo paquete.
+- Prevención de reservas duplicadas y de sobreventa de cupos.
+- Liberación de cupos al cancelar una reserva; rechazo de una segunda cancelación.
 
-Además, se incorpora una interfaz gráfica desarrollada con Java Swing, permitiendo registrar entidades, consultar sus datos y visualizar un resumen general sin necesidad de utilizar la consola.
+## Estructura del proyecto
 
----
-
-## 🧱 Estructura general del proyecto
-
-```plaintext
-📁 src/
-├── app/         # AppLlanquihueTour: clase principal
-├── model/       # Entidades e interfaz Registrable
-├── utiles/      # Rut: representación y validación del RUT
-├── service/     # GestionPersonas: administración de personas
-├── data/        # CargarPersonas y GestorEntidades
-└── ui/          # MenuPrincipal: interfaz gráfica
+```text
+LlanquihueTour_EFT/
+├── personas.txt
+├── README.md
+└── src/
+    ├── app/
+    │   └── AppLlanquihueTour.java
+    ├── data/
+    │   ├── CargarPersonas.java
+    │   └── GestorEntidades.java
+    ├── excepciones/
+    │   └── RutInvalidoException.java
+    ├── model/
+    │   ├── Persona.java
+    │   ├── Cliente.java
+    │   ├── GuiaTuristico.java
+    │   ├── ColaboradorExterno.java
+    │   ├── Direccion.java
+    │   ├── Registrable.java
+    │   ├── Vehiculo.java
+    │   ├── Itinerario.java
+    │   ├── PaqueteTuristico.java
+    │   └── Reserva.java
+    ├── service/
+    │   └── GestionTuristica.java
+    ├── ui/
+    │   ├── VentanaPrincipal.java
+    │   ├── FormularioRegistro.java
+    │   ├── FormularioTuristico.java
+    │   ├── Dialogos.java
+    │   └── PanelItinerario.java
+    ├── utiles/
+    │   ├── Rut.java
+    │   └── Estilos.java
+    └── recursos/
+        └── logo_llanquihue.png
 ```
 
-El proyecto también conserva el archivo `personas.txt` y las funcionalidades desarrolladas durante la Evaluación Parcial 2.
+## Clases principales y responsabilidades
 
-### Clases principales
+| Clase | Responsabilidad |
+| --- | --- |
+| AppLlanquihueTour | Inicializa los gestores, carga el TXT y abre la interfaz gráfica. |
+| Persona | Clase abstracta con nombre, apellido, dirección y RUT comunes a las personas. |
+| Cliente | Especializa Persona con código y condición de cliente frecuente. |
+| GuiaTuristico | Especializa Persona con código, especialidad e idioma. |
+| ColaboradorExterno | Especializa Persona con código, servicio y empresa. |
+| Direccion | Encapsula calle, número, comuna y ciudad. |
+| Rut | Representa y valida el RUT mediante el cálculo del dígito verificador. |
+| Registrable | Define el método común mostrarResumen(). |
+| Vehiculo | Implementa Registrable y representa un vehículo y su capacidad. |
+| Itinerario | Representa una actividad con horario y guía responsable. |
+| PaqueteTuristico | Agrupa actividades y administra precio y disponibilidad de cupos. |
+| Reserva | Relaciona cliente y paquete; administra pasajeros, total, fecha y estado. |
+| GestorEntidades | Administra la colección polimórfica de entidades, validaciones, búsquedas y filtros. |
+| CargarPersonas | Lee personas.txt en UTF-8 y convierte los registros en objetos. |
+| GestionTuristica | Administra las colecciones de paquetes y reservas. |
+| RutInvalidoException | Excepción personalizada de validación del RUT. |
+| VentanaPrincipal | Presenta tablas, pestañas, buscadores, acciones e indicadores. |
+| FormularioRegistro | Gestiona el ingreso de personas y vehículos. |
+| FormularioTuristico | Gestiona formularios de paquetes, actividades y reservas. |
+| Dialogos | Centraliza el diseño de ventanas emergentes y mensajes. |
+| PanelItinerario | Dibuja la línea de tiempo de las actividades con barras proporcionales. |
+| Estilos | Centraliza la paleta de colores y las fuentes. |
 
-- **Registrable:** interfaz que establece el método común `mostrarResumen()`.
-- **Persona:** clase abstracta que contiene los atributos comunes de las personas e implementa la interfaz `Registrable`.
-- **Cliente:** hereda de `Persona` y agrega código de cliente y condición de cliente frecuente.
-- **Empleado:** hereda de `Persona` y agrega código de empleado, cargo y sueldo.
-- **GuiaTuristico:** hereda de `Persona` e incorpora código de guía, especialidad e idioma.
-- **ColaboradorExterno:** hereda de `Persona` e incorpora código de colaborador, servicio y empresa.
-- **Vehiculo:** implementa directamente `Registrable` y almacena patente, marca, modelo, tipo de vehículo y capacidad de pasajeros.
-- **Direccion:** representa los datos de ubicación asociados a una persona.
-- **Rut:** representa el RUT e incorpora su validación mediante el algoritmo Módulo 11.
-- **GestionPersonas:** administra una colección `ArrayList<Persona>`, permitiendo agregar, buscar, filtrar y mostrar registros.
-- **CargarPersonas:** permite leer el archivo `personas.txt` y construir los objetos correspondientes.
-- **GestorEntidades:** administra una colección polimórfica `ArrayList<Registrable>`, permitiendo registrar, listar y generar un resumen de las entidades.
-- **MenuPrincipal:** administra la interfaz gráfica, las opciones del menú y las validaciones de los datos ingresados.
-- **AppLlanquihueTour:** contiene el método `main` e inicializa la aplicación.
+## Aplicación de los principios de POO
 
----
+- **Encapsulamiento:** atributos privados y acceso mediante constructores, getters, setters y métodos de negocio. Los cupos reservados se modifican mediante métodos específicos.
+- **Abstracción y herencia:** Persona es una clase abstracta de la que heredan Cliente, GuiaTuristico y ColaboradorExterno.
+- **Interfaces:** Persona y Vehiculo implementan Registrable; las subclases de Persona heredan ese contrato.
+- **Polimorfismo:** GestorEntidades administra un ArrayList de Registrable y usa mostrarResumen() para obtener la información de distintos tipos de objetos.
+- **Composición y asociación:** Persona contiene objetos Direccion y Rut. PaqueteTuristico reúne objetos Itinerario, cada uno asociado a un GuiaTuristico. Reserva relaciona Cliente y PaqueteTuristico.
+- **Sobreescritura:** las entidades redefinen toString() y, donde corresponde, mostrarResumen() mediante @Override.
+- **Sobrecarga:** GestorEntidades dispone de buscarPorRut(String) y buscarPorRut(int, char).
+- **Colecciones:** ArrayList permite registrar, recorrer, buscar y filtrar entidades, paquetes, itinerarios y reservas.
+- **Excepciones:** RutInvalidoException comunica errores de RUT; IllegalArgumentException controla reglas de negocio y los formularios capturan errores para informar al usuario.
 
-## 🖥️ Funcionalidades del sistema
+## Datos externos
 
-La interfaz gráfica permite acceder a las siguientes opciones:
+El archivo `personas.txt` se encuentra en la raíz del proyecto. Contiene seis registros de prueba: tres clientes, dos guías turísticos y un colaborador externo.
 
-1. Registrar guía turístico.
-2. Registrar colaborador externo.
-3. Registrar vehículo.
-4. Listar entidades.
-5. Resumen de entidades.
-6. Salir de la aplicación.
+Los campos están separados por punto y coma. La estructura común es:
 
-### Registro de entidades
+```text
+TIPO;nombre;apellido;numeroRut;dv;calle;numero;comuna;ciudad;codigo;datosEspecificos
+```
 
-El sistema permite ingresar los datos correspondientes a cada tipo de entidad mediante ventanas de diálogo.
+- CLIENTE: cliente frecuente (true/false).
+- GUIA: especialidad e idioma.
+- COLABORADOR: servicio y empresa.
 
-Durante el registro se realizan las siguientes validaciones:
+La carga se ejecuta al iniciar el programa. La consola informa los registros cargados y rechazados; las personas ingresadas desde el TXT pasan por el gestor de entidades.
 
-- Campos de texto obligatorios.
-- Ingreso de números enteros positivos.
-- Validación del RUT mediante el algoritmo Módulo 11.
-- Control de excepciones mediante `try-catch`.
-- Cancelación del registro en cualquier etapa.
+**Alcance del prototipo:** los cambios realizados durante la ejecución se conservan en memoria. Al reiniciar la aplicación se recargan los datos iniciales del TXT; no se sobrescribe ese archivo ni existe una base de datos. Los paquetes contemplan itinerarios dentro de un mismo día y una disponibilidad general de cupos.
 
-Cuando se detecta un dato incorrecto, el sistema informa el error y permite ingresar nuevamente el dato sin perder la información anterior.
+## Requisitos e instrucciones de ejecución
 
-### Listado de entidades
+- JDK 21 o superior (compilación y pruebas verificadas con Java 21).
+- IntelliJ IDEA.
+- Git, opcional si se descarga el ZIP.
+- No requiere dependencias externas.
 
-El sistema utiliza el método `mostrarResumen()` de la interfaz `Registrable` para obtener la información de cada entidad almacenada.
-
-El listado se presenta mediante un componente `JTextArea` de solo lectura, incorporando un `JScrollPane` para facilitar la visualización de múltiples registros.
-
-### Resumen de entidades
-
-Mediante el uso de `instanceof`, el sistema identifica los diferentes tipos de objetos almacenados y realiza operaciones específicas:
-
-- **Guías turísticos:** contabiliza los registros y muestra sus especialidades.
-- **Colaboradores externos:** contabiliza los registros y muestra los servicios ofrecidos.
-- **Vehículos:** contabiliza los registros y calcula la capacidad total de pasajeros.
-
-También se informa la cantidad total de entidades registradas.
-
----
-
-## ⚙️ Instrucciones para clonar y ejecutar el proyecto
-
-### Requisitos previos
-
-Para compilar y ejecutar el proyecto se necesita:
-
-- **Java Development Kit (JDK):** versión 26 o superior.
-- **Entorno de desarrollo:** IntelliJ IDEA.
-- **Git:** para clonar el repositorio (opcional si se descarga como ZIP).
-
-El proyecto utiliza Java Swing, por lo que no requiere instalar bibliotecas externas.
-
-### Pasos para ejecutar
-
-1. Clona el repositorio desde GitHub:
+### Clonar el repositorio
 
 ```bash
-git clone https://github.com/MrJohxnn/LlanquihueTour_EP3.git
+git clone https://github.com/MrJohxnn/LlanquihueTour_EFT.git
+cd LlanquihueTour_EFT
 ```
 
-2. Abre el proyecto **LlanquihueTour_EP3** en IntelliJ IDEA.
-3. Verifica que el proyecto tenga configurado un JDK compatible.
-4. Comprueba que la carpeta `src` esté configurada como directorio de código fuente (Sources Root).
-5. Ubica la clase `AppLlanquihueTour` dentro del paquete `app`.
-6. Ejecuta el método `main` mediante la opción **Run** de IntelliJ IDEA.
-7. Utiliza el menú principal para registrar y consultar las entidades.
+### Ejecutar desde IntelliJ IDEA
 
-### Almacenamiento de datos
+1. Abrir la carpeta LlanquihueTour_EFT mediante File → Open.
+2. En File → Project Structure, configurar un JDK compatible.
+3. Si IntelliJ no identifica el código fuente, hacer clic derecho en src → Mark Directory as → Sources Root.
+4. Abrir `src/app/AppLlanquihueTour.java` y ejecutar el método main.
+5. Si se necesita ajustar el directorio de trabajo, seleccionar la raíz LlanquihueTour_EFT en Run → Edit Configurations. Esto permite localizar personas.txt y el recurso gráfico.
+6. Comprobar que la consola muestre seis registros cargados, sin registros rechazados.
 
-Las entidades registradas durante la ejecución se almacenan temporalmente en una colección `ArrayList<Registrable>`.
+### Ejecutar desde PowerShell (alternativa)
 
-La aplicación comienza sin registros y los datos ingresados se mantienen disponibles mientras el programa se encuentre en ejecución.
+Desde la carpeta raíz y con el JDK configurado en PATH:
 
-**Importante:** al cerrar la aplicación, los registros ingresados durante la sesión se eliminan de la memoria.
-
-### Archivo de datos del EP2
-
-El proyecto conserva el archivo `personas.txt`, utilizado durante la Evaluación Parcial 2 para cargar registros de clientes y empleados.
-
-También se mantienen las clases `CargarPersonas` y `GestionPersonas`, junto con sus funcionalidades de lectura, búsqueda, filtrado y validación de registros.
-
-Sin embargo, estas funcionalidades no se ejecutan automáticamente al iniciar la aplicación del EP3, ya que esta evaluación se centra en el registro de entidades mediante la interfaz gráfica.
-
----
-
-## 🧪 Pruebas adicionales
-
-El proyecto permite comprobar el funcionamiento de sus principales características mediante diferentes pruebas.
-
-### 1. Consulta sin registros
-
-Al iniciar la aplicación, selecciona las opciones:
-
-- Listar entidades.
-- Resumen de entidades.
-
-El listado informa que no existen entidades registradas y el resumen muestra los contadores en cero.
-
-### 2. Registro de un guía turístico
-
-Selecciona la opción **Registrar guía turístico** e ingresa los siguientes datos de ejemplo:
-
-| Campo | Valor |
-|---|---|
-| Nombre | Pedro |
-| Apellido | González |
-| RUT | 12345678 |
-| Dígito verificador | 5 |
-| Calle | Los Alerces |
-| Número | 120 |
-| Comuna | Puerto Varas |
-| Ciudad | Puerto Varas |
-| Código guía | G001 |
-| Especialidad | Trekking |
-| Idioma | Español |
-
-Una vez completado el registro, el sistema informa que el guía turístico fue registrado correctamente.
-
-### 3. Registro de un colaborador externo
-
-Selecciona la opción **Registrar colaborador externo** e ingresa los siguientes datos de ejemplo:
-
-| Campo | Valor |
-|---|---|
-| Nombre | Daniela |
-| Apellido | Muñoz |
-| RUT | 11111111 |
-| Dígito verificador | 1 |
-| Calle | Los Copihues |
-| Número | 350 |
-| Comuna | Frutillar |
-| Ciudad | Frutillar |
-| Código colaborador | CE001 |
-| Servicio | Gastronomía |
-| Empresa | Sabores del Sur |
-
-Una vez completado el registro, el sistema informa que el colaborador externo fue registrado correctamente.
-
-### 4. Registro de vehículos
-
-Selecciona la opción **Registrar vehículo** e ingresa los siguientes datos de ejemplo:
-
-| Campo | Vehículo 1 | Vehículo 2 |
-|---|---|---|
-| Patente | ABCD12 | EFGH34 |
-| Marca | Mercedes-Benz | Hyundai |
-| Modelo | Sprinter | H1 |
-| Tipo de vehículo | Minibus | Van |
-| Capacidad | 15 | 9 |
-
-Registra ambos vehículos para comprobar posteriormente el cálculo de la capacidad total de pasajeros.
-
-### 5. Validación de datos
-
-Para comprobar las validaciones del sistema, se pueden realizar las siguientes pruebas:
-
-- Dejar un campo de texto vacío.
-- Ingresar letras en un campo numérico.
-- Ingresar números negativos o iguales a cero.
-- Ingresar un RUT con un dígito verificador incorrecto.
-- Cancelar un registro antes de finalizarlo.
-
-El sistema informa los errores correspondientes y evita incorporar registros incompletos.
-
-### 6. Listado y polimorfismo
-
-Después de registrar las entidades de ejemplo, selecciona la opción **Listar entidades**.
-
-El sistema muestra la información de los diferentes tipos de objetos almacenados en la misma colección `ArrayList<Registrable>`, utilizando el método `mostrarResumen()`.
-
-El listado permite desplazarse mediante una barra de scroll y no permite modificar directamente su contenido.
-
-### 7. Resumen de entidades e instanceof
-
-Selecciona la opción **Resumen de entidades**.
-
-Si se registraron correctamente todas las entidades de ejemplo, el resultado esperado es:
-
-```plaintext
-Total de entidades: 4
-
-Guias turisticos: 1
-Especialidades:
- - Trekking
-
-Colaboradores externos: 1
-Servicios:
- - Gastronomía
-
-Vehiculos: 2
-Capacidad total: 24 pasajeros
+```powershell
+New-Item -ItemType Directory -Force -Path out | Out-Null
+$fuentes = (Get-ChildItem -Path src -Recurse -Filter *.java).FullName
+javac -encoding UTF-8 -d out $fuentes
+java -cp "out;src" app.AppLlanquihueTour
 ```
 
-Esta funcionalidad demuestra el uso de `instanceof` y casting para realizar operaciones diferenciadas según el tipo de entidad.
+## Ejemplo de uso para la demostración
 
-### 8. Cierre de la aplicación
+1. Consultar los clientes y guías que se cargaron desde el TXT.
+2. En Paquetes turísticos, registrar PT001, Ruta del Lago Llanquihue, precio 35000 y 15 cupos.
+3. Seleccionar PT001 y agregar las actividades de ejemplo: 09:00–10:30, 11:00–13:00 y 14:00–16:00, con los guías registrados.
+4. Visualizar el itinerario gráfico y comprobar que un horario superpuesto es rechazado.
+5. En Reservas, registrar R001 para un cliente, PT001 y cuatro pasajeros. El total es $140.000 y los cupos disponibles disminuyen a 11.
+6. Cancelar R001 y comprobar que se restauran los 15 cupos y se conserva la reserva con estado Cancelada.
+7. Intentar ingresar un RUT o código duplicado y comprobar que se muestra el mensaje de validación.
 
-Selecciona la opción **Salir** y vuelve a ejecutar el programa.
+## Documentación del código
 
-Comprueba que la aplicación inicia nuevamente sin registros, debido a que las entidades se almacenan únicamente en memoria.
+Las clases y sus métodos principales se documentan mediante JavaDocs. Es posible generar la documentación HTML desde PowerShell, en la raíz del proyecto:
+
+```powershell
+$fuentes = (Get-ChildItem -Path src -Recurse -Filter *.java).FullName
+javadoc -encoding UTF-8 -charset UTF-8 -d docs $fuentes
+```
+
+A continuación, abrir docs/index.html en el navegador. No es necesario compilar la documentación para ejecutar el programa.
+
+## Uso de herramientas de apoyo
+
+Durante el desarrollo utilicé ChatGPT como apoyo para la programación, resolución de errores, renovación de la interfaz gráfica y documentación. Realicé pruebas de funcionamiento y ajustes en IntelliJ IDEA para verificar la aplicación y sus validaciones.
 
 ---
 
-## 📚 Documentación del código
-
-Las clases y métodos del proyecto cuentan con documentación mediante JavaDocs, describiendo sus responsabilidades, parámetros y valores de retorno.
-
-Esta documentación facilita la comprensión de la estructura del sistema y de los conceptos de programación orientada a objetos aplicados durante su desarrollo.
-
----
-
-**Repositorio GitHub:** [LlanquihueTour_EP3](https://github.com/MrJohxnn/LlanquihueTour_EP3)
-
-**Fecha de entrega:** 13/12/2026
-
----
-
-© Duoc UC | Escuela de Informática y Telecomunicaciones | Evaluación Parcial 3
+**Repositorio GitHub:** [LlanquihueTour_EFT](https://github.com/MrJohxnn/LlanquihueTour_EFT)

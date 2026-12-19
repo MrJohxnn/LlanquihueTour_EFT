@@ -21,6 +21,10 @@ import excepciones.RutInvalidoException;
  */
 public class CargarPersonas {
 
+    /** Inicializa el lector de registros de personas. */
+    public CargarPersonas() {
+    }
+
     /**
      * Lee los registros del archivo y crea sus respectivos objetos.
      *

@@ -59,30 +59,58 @@ public class Reserva {
         this.activa = true;
     }
 
+    /**
+     * Obtiene el código identificador.
+     * @return El código identificador.
+     */
     public String getCodigo() {
         return codigo;
     }
 
+    /**
+     * Obtiene el cliente asociado.
+     * @return El cliente asociado.
+     */
     public Cliente getCliente() {
         return cliente;
     }
 
+    /**
+     * Obtiene el paquete turístico reservado.
+     * @return El paquete turístico reservado.
+     */
     public PaqueteTuristico getPaquete() {
         return paquete;
     }
 
+    /**
+     * Obtiene la cantidad de pasajeros.
+     * @return La cantidad de pasajeros.
+     */
     public int getCantidadPasajeros() {
         return cantidadPasajeros;
     }
 
+    /**
+     * Obtiene la fecha de creación de la reserva.
+     * @return La fecha de creación de la reserva.
+     */
     public LocalDate getFechaReserva() {
         return fechaReserva;
     }
 
+    /**
+     * Obtiene el total calculado al registrar la reserva, en pesos chilenos.
+     * @return El total calculado al registrar la reserva, en pesos chilenos.
+     */
     public long getTotal() {
         return total;
     }
 
+    /**
+     * Indica si la reserva continúa activa.
+     * @return true si está activa; false si está cancelada.
+     */
     public boolean isActiva() {
         return activa;
     }

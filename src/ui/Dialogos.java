@@ -8,13 +8,27 @@ import java.awt.*;
 public final class Dialogos {
     private Dialogos() { }
 
-    /** Muestra un formulario modal y devuelve la opcion seleccionada. */
+    /**
+     * Muestra un formulario modal y devuelve la opción seleccionada.
+     * @param ventana Ventana propietaria.
+     * @param contenido Panel o mensaje que se desea mostrar.
+     * @param titulo Título del diálogo.
+     * @param opciones Tipo de confirmación de JOptionPane.
+     * @param tipo Tipo de mensaje de JOptionPane.
+     * @return Código de la opción seleccionada o de cierre.
+     */
     public static int showConfirmDialog(JFrame ventana, Object contenido,
                                         String titulo, int opciones, int tipo) {
         return mostrar(ventana, contenido, titulo, opciones, tipo, false);
     }
 
-    /** Muestra un mensaje modal de informacion o error. */
+    /**
+     * Muestra un mensaje modal de información o error.
+     * @param ventana Ventana propietaria.
+     * @param contenido Componente o texto que se desea mostrar.
+     * @param titulo Título del diálogo.
+     * @param tipo Tipo de mensaje de JOptionPane.
+     */
     public static void showMessageDialog(JFrame ventana, Object contenido,
                                          String titulo, int tipo) {
         mostrar(ventana, contenido, titulo, JOptionPane.DEFAULT_OPTION, tipo, true);

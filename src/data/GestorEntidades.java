@@ -34,11 +34,6 @@ public class GestorEntidades {
     }
 
     /**
-     * Agrega una nueva entidad a la colección.
-     *
-     * @param entidad Entidad que se desea registrar.
-     */
-    /**
      * Valida y agrega una entidad a la colección.
      *
      * @param entidad Entidad que se desea registrar.

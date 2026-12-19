@@ -97,11 +97,19 @@ public class ColaboradorExterno extends Persona {
      * @return Información del colaborador externo registrado.
      */
     @Override
-    public String mostrarResumen() {
+    public String toString() {
         return "- Colaborador Externo - \n"
                 + super.toString()
                 + "\n Codigo Colaborador: " + codigoColaborador
                 + "\n Servicio: " + servicio
                 + "\n Empresa: " + empresa;
+    }
+    /**
+     * Obtiene el resumen de la entidad.
+     * @return Información de la entidad.
+     */
+    @Override
+    public String mostrarResumen() {
+        return toString();
     }
 }

@@ -97,11 +97,19 @@ public class GuiaTuristico extends Persona {
      * @return Información del guía turístico registrado.
      */
     @Override
-    public String mostrarResumen() {
+    public String toString() {
         return "- Guia Turistico - \n"
                 + super.toString()
                 + "\n Codigo Guia: " + codigoGuia
                 + "\n Especialidad: " + especialidad
                 + "\n Idioma: " + idioma;
+    }
+    /**
+     * Obtiene el resumen de la entidad.
+     * @return Información de la entidad.
+     */
+    @Override
+    public String mostrarResumen() {
+        return toString();
     }
 }

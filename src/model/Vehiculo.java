@@ -126,12 +126,20 @@ public class Vehiculo implements Registrable {
      * @return Información del vehículo registrado.
      */
     @Override
-    public String mostrarResumen() {
+    public String toString() {
         return "- Vehiculo - "
                 + "\n Patente: " + patente
                 + "\n Marca: " + marca
                 + "\n Modelo: " + modelo
                 + "\n Tipo de Vehiculo: " + tipoVehiculo
                 + "\n Capacidad: " + capacidad + " pasajeros";
+    }
+    /**
+     * Obtiene el resumen de la entidad.
+     * @return Información de la entidad.
+     */
+    @Override
+    public String mostrarResumen() {
+        return toString();
     }
 }

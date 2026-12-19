@@ -1,0 +1,132 @@
+package model;
+
+import java.time.LocalDate;
+
+/**
+ * Clase que representa una reserva turística.
+ *
+ * Relaciona un cliente con un paquete turístico,
+ * administrando los pasajeros, el precio y el estado.
+ *
+ * @author Hxru
+ */
+public class Reserva {
+
+    private String codigo;
+    private Cliente cliente;
+    private PaqueteTuristico paquete;
+    private int cantidadPasajeros;
+    private LocalDate fechaReserva;
+    private long total;
+    private boolean activa;
+
+    /**
+     * Constructor de la clase Reserva.
+     *
+     * @param codigo Código identificador de la reserva.
+     * @param cliente Cliente que realiza la reserva.
+     * @param paquete Paquete turístico seleccionado.
+     * @param cantidadPasajeros Cantidad de pasajeros.
+     */
+    public Reserva(String codigo, Cliente cliente,
+                   PaqueteTuristico paquete,
+                   int cantidadPasajeros) {
+
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException(
+                    "El código no puede estar vacío.");
+        }
+
+        if (cliente == null || paquete == null) {
+            throw new IllegalArgumentException(
+                    "Debe seleccionar un cliente y un paquete.");
+        }
+
+        if (!paquete.tieneDisponibilidad(cantidadPasajeros)) {
+            throw new IllegalArgumentException(
+                    "Cantidad inválida o cupos insuficientes.");
+        }
+
+        this.codigo = codigo;
+        this.cliente = cliente;
+        this.paquete = paquete;
+        this.cantidadPasajeros = cantidadPasajeros;
+        this.fechaReserva = LocalDate.now();
+        this.total = (long) paquete.getPrecio() * cantidadPasajeros;
+
+        paquete.reservarCupos(cantidadPasajeros);
+
+        this.activa = true;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public PaqueteTuristico getPaquete() {
+        return paquete;
+    }
+
+    public int getCantidadPasajeros() {
+        return cantidadPasajeros;
+    }
+
+    public LocalDate getFechaReserva() {
+        return fechaReserva;
+    }
+
+    public long getTotal() {
+        return total;
+    }
+
+    public boolean isActiva() {
+        return activa;
+    }
+
+    /**
+     * Obtiene el estado actual de la reserva.
+     *
+     * @return Estado de la reserva.
+     */
+    public String getEstado() {
+
+        return activa ? "Activa" : "Cancelada";
+    }
+
+    /**
+     * Cancela la reserva y libera los cupos asociados.
+     */
+    public void cancelarReserva() {
+
+        if (!activa) {
+            throw new IllegalArgumentException(
+                    "La reserva ya se encuentra cancelada.");
+        }
+
+        paquete.liberarCupos(cantidadPasajeros);
+
+        activa = false;
+    }
+
+    /**
+     * Obtiene la información general de la reserva.
+     *
+     * @return Descripción de la reserva.
+     */
+    @Override
+    public String toString() {
+
+        return "Reserva: " + codigo
+                + "\nCliente: " + cliente.getNombre()
+                + " " + cliente.getApellido()
+                + "\nPaquete: " + paquete.getNombre()
+                + "\nPasajeros: " + cantidadPasajeros
+                + "\nFecha: " + fechaReserva
+                + "\nTotal: $" + total
+                + "\nEstado: " + getEstado();
+    }
+}

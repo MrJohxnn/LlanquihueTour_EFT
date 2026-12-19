@@ -1,33 +1,43 @@
 package app;
 
 import data.GestorEntidades;
-import ui.MenuPrincipal;
+import data.CargarPersonas;
+import service.GestionTuristica;
+import ui.VentanaPrincipal;
+
+import javax.swing.SwingUtilities;
 
 /**
- * Clase principal de la aplicación Llanquihue Tour.
- *
- * Permite iniciar la interfaz gráfica para registrar,
- * listar y consultar el resumen de las entidades.
+ * Clase principal de Llanquihue Tour.
  *
  * @author Hxru
- * @version 3.0
+ * @version 4.0
  */
 public class AppLlanquihueTour {
 
     /**
-     * Punto de entrada principal de la aplicación.
+     * Punto de entrada de la aplicación.
      *
-     * Inicializa el gestor de entidades y muestra
-     * el menú principal.
-     *
-     * @param args Argumentos recibidos desde la línea de comandos.
+     * @param args Argumentos de ejecución.
      */
     public static void main(String[] args) {
 
         GestorEntidades gestor = new GestorEntidades();
 
-        MenuPrincipal menu = new MenuPrincipal(gestor);
+        GestionTuristica gestionTuristica =
+                new GestionTuristica();
 
-        menu.mostrarMenu();
+        CargarPersonas cargador = new CargarPersonas();
+
+        cargador.cargarArchivo("personas.txt", gestor);
+
+        SwingUtilities.invokeLater(() -> {
+
+            VentanaPrincipal ventana =
+                    new VentanaPrincipal(
+                            gestor, gestionTuristica);
+
+            ventana.setVisible(true);
+        });
     }
 }

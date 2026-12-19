@@ -128,6 +128,7 @@ public class VentanaPrincipal extends JFrame {
 
         pestanas = new JTabbedPane();
         pestanas.setFont(Estilos.FUENTE_NEGRITA);
+        pestanas.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
         pestanas.setBackground(Estilos.FONDO);
         pestanas.setForeground(Estilos.TEXTO);
         pestanas.setUI(new BasicTabbedPaneUI() {
@@ -250,7 +251,7 @@ public class VentanaPrincipal extends JFrame {
 
         JTable tabla = new JTable(modelo);
 
-        tabla.setRowHeight(34);
+        tabla.setRowHeight(Math.max(34, tabla.getFontMetrics(Estilos.FUENTE_NORMAL).getHeight() + 14));
         tabla.setShowGrid(false);
         tabla.setIntercellSpacing(new Dimension(0, 0));
         tabla.setSelectionBackground(new Color(210, 235, 243));
@@ -275,6 +276,7 @@ public class VentanaPrincipal extends JFrame {
                 if (modelo == modeloReservas && col == 6) {
                     setForeground("Activa".equals(valor) ? Estilos.VERDE : Estilos.ROJO);
                 }
+                setToolTipText(getText());
                 return this;
             }
         });
@@ -285,7 +287,9 @@ public class VentanaPrincipal extends JFrame {
         cabecera.setFont(Estilos.FUENTE_NEGRITA);
         cabecera.setOpaque(true);
         tabla.getTableHeader().setDefaultRenderer(cabecera);
-        tabla.getTableHeader().setPreferredSize(new Dimension(0, 36));
+        tabla.getTableHeader().setPreferredSize(new Dimension(0,
+                Math.max(36, tabla.getTableHeader().getFontMetrics(
+                        Estilos.FUENTE_NEGRITA).getHeight() + 16)));
         tabla.setFont(Estilos.FUENTE_NORMAL);
         tabla.setFillsViewportHeight(true);
 
@@ -311,7 +315,7 @@ public class VentanaPrincipal extends JFrame {
 
         JLabel etiqueta = new JLabel("Buscar:");
 
-        JTextField buscador = new JTextField(18);
+        JTextField buscador = new JTextField(16);
 
         etiqueta.setFont(Estilos.FUENTE_NEGRITA);
         etiqueta.setForeground(Estilos.TEXTO);
@@ -319,6 +323,10 @@ public class VentanaPrincipal extends JFrame {
         buscador.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(Estilos.BORDE),
                 BorderFactory.createEmptyBorder(6, 8, 6, 8)));
+        FontMetrics fmEtiqueta = etiqueta.getFontMetrics(etiqueta.getFont());
+        etiqueta.setPreferredSize(new Dimension(
+                fmEtiqueta.stringWidth(etiqueta.getText()) + 18,
+                fmEtiqueta.getHeight() + 12));
         panelBusqueda.add(etiqueta);
         panelBusqueda.add(buscador);
 
@@ -400,7 +408,18 @@ public class VentanaPrincipal extends JFrame {
                     }
                 });
 
-        panel.add(barra, BorderLayout.NORTH);
+        JScrollPane scrollBarra = new JScrollPane(barra,
+                ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER,
+                ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        scrollBarra.setBorder(BorderFactory.createEmptyBorder());
+        scrollBarra.getViewport().setBackground(Estilos.BLANCO);
+        barra.setPreferredSize(new Dimension(
+                panelBusqueda.getPreferredSize().width + panelBotones.getPreferredSize().width + 12,
+                Math.max(panelBusqueda.getPreferredSize().height,
+                        panelBotones.getPreferredSize().height) + 4));
+        // Reserve space for the horizontal scrollbar only if the toolbar requires it.
+        scrollBarra.setPreferredSize(new Dimension(0, barra.getPreferredSize().height + 18));
+        panel.add(scrollBarra, BorderLayout.NORTH);
 
         JScrollPane scroll = new JScrollPane(tabla);
         scroll.setBorder(BorderFactory.createLineBorder(Estilos.BORDE));
@@ -689,6 +708,12 @@ public class VentanaPrincipal extends JFrame {
         boton.setFocusPainted(false);
         boton.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
         boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        FontMetrics fm = boton.getFontMetrics(boton.getFont());
+        Insets margen = boton.getInsets();
+        boton.setPreferredSize(new Dimension(
+                fm.stringWidth(texto) + margen.left + margen.right + 24,
+                Math.max(38, fm.getHeight() + margen.top + margen.bottom + 8)));
+        boton.setToolTipText(texto);
         return boton;
     }
 }

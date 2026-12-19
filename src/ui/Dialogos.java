@@ -44,8 +44,22 @@ public final class Dialogos {
             texto.setEditable(false);
             texto.setLineWrap(true);
             texto.setWrapStyleWord(true);
+            texto.setFont(Estilos.FUENTE_SUBTITULO);
             texto.setColumns(38);
-            componente = texto;
+            texto.setRows(2);
+            texto.setBorder(BorderFactory.createEmptyBorder(4, 2, 4, 2));
+            // Calcula el alto después de aplicar la fuente y el ajuste de línea.
+            int ancho = Math.max(320, Math.min(480,
+                    ventana.getGraphicsConfiguration().getBounds().width - 140));
+            texto.setSize(ancho, Short.MAX_VALUE);
+            int alto = Math.max(texto.getPreferredSize().height + 18,
+                    texto.getFontMetrics(texto.getFont()).getHeight() * 2 + 16);
+            texto.setPreferredSize(new Dimension(ancho, alto));
+            JScrollPane scroll = new JScrollPane(texto);
+            scroll.setBorder(BorderFactory.createEmptyBorder());
+            scroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+            scroll.setPreferredSize(new Dimension(ancho + 20, Math.min(alto + 8, 300)));
+            componente = scroll;
         }
         aplicarEstilo(componente);
         cuerpo.add(componente, BorderLayout.CENTER);
@@ -75,7 +89,7 @@ public final class Dialogos {
         dialogo.getRootPane().registerKeyboardAction(e -> dialogo.dispose(),
                 KeyStroke.getKeyStroke("ESCAPE"), JComponent.WHEN_IN_FOCUSED_WINDOW);
         dialogo.pack();
-        dialogo.setMinimumSize(new Dimension(460, dialogo.getHeight()));
+        dialogo.setMinimumSize(new Dimension(dialogo.getWidth(), dialogo.getHeight()));
         dialogo.setLocationRelativeTo(ventana);
         dialogo.setVisible(true);
         return resultado[0];
@@ -91,15 +105,34 @@ public final class Dialogos {
         boton.setFocusPainted(false);
         boton.setBorder(BorderFactory.createEmptyBorder(10, 22, 10, 22));
         boton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        FontMetrics fm = boton.getFontMetrics(boton.getFont());
+        Insets margen = boton.getInsets();
+        boton.setPreferredSize(new Dimension(fm.stringWidth(texto)
+                + margen.left + margen.right + 20,
+                Math.max(40, fm.getHeight() + margen.top + margen.bottom + 4)));
         return boton;
     }
 
     private static void aplicarEstilo(Component componente) {
+        if (componente instanceof JScrollPane) {
+            // No alterar la fuente, bordes ni dimensiones de su contenido.
+            return;
+        }
         if (componente instanceof JLabel && componente.getFont().getSize() >= 16) {
             componente.setForeground(Estilos.VERDE);
         } else {
             componente.setFont(Estilos.FUENTE_NORMAL);
             componente.setForeground(Estilos.TEXTO);
+        }
+        if (componente instanceof JLabel) {
+            JLabel etiqueta = (JLabel) componente;
+            if (etiqueta.getText() != null) {
+                Dimension base = etiqueta.getPreferredSize();
+                FontMetrics fm = etiqueta.getFontMetrics(etiqueta.getFont());
+                etiqueta.setPreferredSize(new Dimension(
+                        Math.max(base.width, fm.stringWidth(etiqueta.getText()) + 12),
+                        Math.max(base.height, fm.getHeight() + 8)));
+            }
         }
         if (componente instanceof JPanel || componente instanceof JCheckBox || componente instanceof JTextArea) {
             componente.setBackground(Estilos.BLANCO);
@@ -109,6 +142,9 @@ public final class Dialogos {
             campo.setBorder(BorderFactory.createCompoundBorder(
                     BorderFactory.createLineBorder(Estilos.BORDE),
                     BorderFactory.createEmptyBorder(6, 8, 6, 8)));
+            Dimension base = campo.getPreferredSize();
+            campo.setPreferredSize(new Dimension(base.width,
+                    Math.max(base.height, campo.getFontMetrics(campo.getFont()).getHeight() + 20)));
         }
         if (componente instanceof Container && !(componente instanceof JComboBox)) {
             for (Component hijo : ((Container) componente).getComponents()) {

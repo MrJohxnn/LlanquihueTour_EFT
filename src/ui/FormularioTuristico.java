@@ -9,6 +9,8 @@ import model.Cliente;
 import model.Reserva;
 
 import javax.swing.*;
+import javax.swing.text.MaskFormatter;
+import java.text.ParseException;
 import java.awt.*;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
@@ -119,11 +121,11 @@ public class FormularioTuristico {
         JTextField actividad =
                 agregarCampo(panel, "Actividad:");
 
-        JTextField horaInicio =
-                agregarCampo(panel, "Hora inicio (HH:mm):");
+        JFormattedTextField horaInicio =
+                agregarCampoHora(panel, "Hora inicio (HH:mm):");
 
-        JTextField horaTermino =
-                agregarCampo(panel, "Hora término (HH:mm):");
+        JFormattedTextField horaTermino =
+                agregarCampoHora(panel, "Hora término (HH:mm):");
 
         JComboBox<String> comboGuias = new JComboBox<>();
 
@@ -153,11 +155,9 @@ public class FormularioTuristico {
 
             try {
 
-                LocalTime inicio = LocalTime.parse(
-                        obtenerTexto(horaInicio));
+                LocalTime inicio = obtenerHora(horaInicio);
 
-                LocalTime termino = LocalTime.parse(
-                        obtenerTexto(horaTermino));
+                LocalTime termino = obtenerHora(horaTermino);
 
                 GuiaTuristico guia =
                         guias.get(comboGuias.getSelectedIndex());
@@ -199,48 +199,26 @@ public class FormularioTuristico {
                 gestionTuristica.buscarPaquete(codigoPaquete);
 
         if (paquete == null) {
-
             mostrarError("El paquete no existe.");
             return;
         }
 
-        StringBuilder texto = new StringBuilder();
-
-        texto.append("Paquete: ")
-                .append(paquete.getNombre())
-                .append("\n\n");
-
-        if (paquete.getItinerarios().isEmpty()) {
-
-            texto.append("No existen actividades registradas.");
-
-        } else {
-
-            for (Itinerario itinerario :
-                    paquete.getItinerarios()) {
-
-                texto.append(itinerario)
-                        .append("\n\n");
-            }
-        }
-
-        JTextArea area = new JTextArea(
-                texto.toString(), 12, 50);
-
-        area.setEditable(false);
-        area.setLineWrap(true);
-        area.setWrapStyleWord(true);
-        area.setFont(
-                new Font("Segoe UI", Font.PLAIN, 14));
-
-        area.setCaretPosition(0);
+        PanelItinerario panel = new PanelItinerario(paquete);
+        JScrollPane scroll = new JScrollPane(panel);
+        Dimension pantalla = Toolkit.getDefaultToolkit().getScreenSize();
+        scroll.setPreferredSize(new Dimension(
+                Math.min(860, Math.max(400, pantalla.width - 120)),
+                Math.min(panel.getPreferredSize().height + 4,
+                        Math.min(460, Math.max(150, pantalla.height - 230)))));
+        scroll.setBorder(BorderFactory.createEmptyBorder());
+        scroll.getVerticalScrollBar().setUnitIncrement(16);
+        scroll.getHorizontalScrollBar().setUnitIncrement(16);
 
         Dialogos.showMessageDialog(
-                ventana,
-                new JScrollPane(area),
-                "Itinerario turístico",
+                ventana, scroll, "Itinerario turístico",
                 JOptionPane.INFORMATION_MESSAGE);
     }
+
     /**
      * Permite registrar una reserva turística.
      *
@@ -476,6 +454,43 @@ public class FormularioTuristico {
         panel.add(campo);
 
         return campo;
+    }
+
+    /**
+     * Agrega un campo horario con separador fijo y cuatro dígitos.
+     * @param panel Panel del formulario.
+     * @param etiqueta Nombre del campo.
+     * @return Campo de hora con máscara HH:mm.
+     */
+    private JFormattedTextField agregarCampoHora(JPanel panel, String etiqueta) {
+        try {
+            MaskFormatter mascara = new MaskFormatter("##:##");
+            mascara.setPlaceholderCharacter('_');
+            mascara.setValidCharacters("0123456789");
+            mascara.setAllowsInvalid(false);
+            JFormattedTextField campo = new JFormattedTextField(mascara);
+            campo.setColumns(5);
+            campo.setFocusLostBehavior(JFormattedTextField.PERSIST);
+            campo.setToolTipText("Ingresa cuatro dígitos, por ejemplo 0930.");
+            panel.add(new JLabel(etiqueta));
+            panel.add(campo);
+            return campo;
+        } catch (ParseException e) {
+            throw new IllegalStateException("No se pudo crear la máscara de hora.", e);
+        }
+    }
+
+    /**
+     * Comprueba que se ingresó una hora real y completa.
+     * @param campo Campo horario del formulario.
+     * @return Hora validada.
+     */
+    private LocalTime obtenerHora(JFormattedTextField campo) {
+        String texto = campo.getText();
+        if (!texto.matches("[0-9]{2}:[0-9]{2}")) {
+            throw new IllegalArgumentException("Completa las cuatro cifras de cada hora (HH:mm).");
+        }
+        return LocalTime.parse(texto);
     }
 
     /**
